@@ -2,6 +2,8 @@
    `{name}` placeholders are filled by t(key, { name }). Missing Bangla falls back to English. */
 
 export const ADMIN_EN = {
+  skip_content: "Skip to content", chart_view_data: "View chart data", chart_period: "Period",
+  chart_empty: "No data for this period", chart_empty_hint: "Try another date range. Recorded activity will appear here.",
   // navigation
   g_work: "Workspace", g_manage: "Management", g_business: "Business", g_admin: "Administration",
   dashboard: "Overview", orders: "Orders", pos: "POS & Billing", floor: "Tables & Reservations", kitchen: "Kitchen",
@@ -187,6 +189,8 @@ export const ADMIN_EN = {
 };
 
 export const ADMIN_BN = {
+  skip_content: "মূল কনটেন্টে যান", chart_view_data: "চার্টের তথ্য দেখুন", chart_period: "সময়কাল",
+  chart_empty: "এই সময়কালে কোনো তথ্য নেই", chart_empty_hint: "অন্য সময়কাল বেছে নিন। রেকর্ড করা কার্যক্রম এখানে দেখা যাবে।",
   g_work: "কাজের জায়গা", g_manage: "ব্যবস্থাপনা", g_business: "ব্যবসা", g_admin: "প্রশাসন",
   dashboard: "সারসংক্ষেপ", orders: "অর্ডার", pos: "পিওএস ও বিল", floor: "টেবিল ও রিজার্ভেশন", kitchen: "কিচেন",
   waiter: "সার্ভিস টাস্ক", menu: "মেনু", customers: "গ্রাহক ও লয়্যালটি", inventory: "স্টক",

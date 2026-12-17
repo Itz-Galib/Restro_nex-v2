@@ -118,19 +118,21 @@ export default function Sales() {
           <Kpi l={t("daily_average")} v={tk0(d.kpis.avg_daily_net_paisa)} d={d.kpis.best_day ? `${t("best_day")}: ${dayLabel(d.kpis.best_day.date)} · ${tk0(d.kpis.best_day.net_paisa)}` : ""} />
         </div>
 
-        <div className="card section">
+        <div className="sales-charts section">
+        <div className="card">
           <div className="hd"><h3>{t("revenue")}</h3><div className="sp" />
-            <div className="seg">{[["day", "daily"], ["week", "weekly"], ["month", "monthly"]].map(([k, l]) => <button key={k} className={gran === k ? "on" : ""} onClick={() => setGran(k)}>{t(l)}</button>)}</div></div>
+            <div className="seg">{[["day", "daily"], ["week", "weekly"], ["month", "monthly"]].map(([k, l]) => <button key={k} aria-pressed={gran === k} className={gran === k ? "on" : ""} onClick={() => setGran(k)}>{t(l)}</button>)}</div></div>
           <div className="bd">{gran === "day"
             ? <TrendChart data={series} name={t("net_revenue")} extra={(p) => `${p.orders} ${t("orders_lc")} · ${p.weekday}`} height={280} />
             : <BarsChart data={series} x="label" y="net_paisa" name={t("net_revenue")} height={280} highlight={false} extra={(p) => `${p.orders} ${t("orders_lc")} · ${p.days} ${t("days_word")}`} />}</div>
         </div>
 
-        <div className="card section">
+        <div className="card">
           <div className="hd"><h3>{t("gross_profit")}</h3><div className="sp" /><span className="small muted">{t("gross_profit_sub")}</span></div>
           <div className="bd">{gran === "day"
-            ? <TrendChart data={series} y="gross_profit_paisa" name={t("gross_profit")} extra={(p) => `${t("food_cost")} ${tk0(p.cogs_paisa)}`} height={240} />
-            : <BarsChart data={series} x="label" y="gross_profit_paisa" name={t("gross_profit")} height={240} highlight={false} extra={(p) => `${t("food_cost")} ${tk0(p.cogs_paisa)}`} />}</div>
+            ? <TrendChart data={series} y="gross_profit_paisa" name={t("gross_profit")} color="var(--chart-secondary)" extra={(p) => `${t("food_cost")} ${tk0(p.cogs_paisa)}`} height={280} />
+            : <BarsChart data={series} x="label" y="gross_profit_paisa" name={t("gross_profit")} color="var(--chart-secondary)" height={280} highlight={false} extra={(p) => `${t("food_cost")} ${tk0(p.cogs_paisa)}`} />}</div>
+        </div>
         </div>
 
         <Disclosure title={t("more_charts")} className="section">
@@ -155,7 +157,7 @@ export default function Sales() {
         </div>
         </Disclosure>
 
-        <div className="card">
+        <div className="card section">
           <div className="hd"><h3>{t("top5_dishes")}</h3><div className="sp" /><span className="small muted">{t("top5_hint")}</span></div>
           <div className="table-wrap"><table className="t">
             <thead><tr><th style={{ width: 40 }}>#</th><th>{t("dish_word")}</th><th className="r">{t("sold_word")}</th><th className="r">{t("revenue")}</th><th className="r">{t("share_of_sales")}</th></tr></thead>

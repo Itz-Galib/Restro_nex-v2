@@ -1,6 +1,6 @@
 /* ==========================================================================
    RestoNex staff app — design layer (loaded after styles.css).
-   Same identity (forest sidebar, warm neutrals, one green accent); adds
+   Structural styles; the unified blue/slate presentation lives in workspace.css. Adds
    consistent controls, grouped navigation, responsive layouts and touch sizes.
    Breakpoints: phone ≤ 760 · tablet 761–1100 · desktop > 1100. POS/KDS switch at 900.
    ========================================================================== */

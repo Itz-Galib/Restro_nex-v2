@@ -1,7 +1,6 @@
 /* =====================================================================
-   Guest QR experience — "Oak & Ember".
-   Reference: docs/reference-images-for-frontend-redesign/oak-and-ember (owner-supplied).
-   Dark wood backdrop · cream cards · ember (terracotta) actions · forest feature cards.
+   Guest QR experience — RestoNex product palette.
+   White surfaces · slate typography · blue actions · navy feature cards.
    Scoped to .gx2 and loaded only on /m/:qr.
 
    Glass, in three tiers (cheapest that still reads as glass):
@@ -36,25 +35,25 @@
 
 .gx2 {
   /* brand */
-  --ember: #a7482d; --ember-press: #963f27; --ember-deep: #853921; --ember-light: #e8916b;
-  --forest: #425e45; --forest-olive: #41513a; --gold: #e9dbae; --gold-bar: #e7d5a6; --sage: #e6ead8; --sage-tint: #e7ecdc;
+  --ember: var(--brand); --ember-press: var(--brand-700); --ember-deep: #243b9e; --ember-light: #3659e3;
+  --forest: #243b6b; --forest-olive: #243b6b; --gold: #dce6ff; --gold-bar: #b3cbff; --sage: #eef2ff; --sage-tint: #eef2ff;
   /* neutrals (muted darkened from the reference so it holds 4.5:1 on the translucent cards) */
-  --ink: #292b24; --muted: #5c5850; --cream: #f8f4eb; --cream-2: #faf7ef; --sand: #e8e2d6; --stone: #eae5dc; --line: #e1d8c8; --line-2: #cbc1af;
-  --ok: #3b6b45; --warn: #8a5a12; --err: #a3392d;
-  /* text that sits directly on the wood */
-  --on-wood: #f8f3e8; --on-wood-muted: #d6cab4; --on-wood-accent: #eb9a76;
-  --wood-base: #2b211b;
+  --ink: #172238; --muted: #627087; --cream: #ffffff; --cream-2: #f8fafd; --sand: #eef2f7; --stone: #e9eef5; --line: #e2e8f0; --line-2: #cbd4e1;
+  --ok: #18764b; --warn: #945b0c; --err: #b42336;
+  /* Legacy token names retained for screen components; all backgrounds are now solid. */
+  --on-wood: #172238; --on-wood-muted: #627087; --on-wood-accent: #3659e3;
+  --wood-base: #f5f7fb;
   /* glass recipes */
-  --glass-dark: rgba(30, 22, 17, 0.68);
-  --glass-cream: rgba(248, 244, 235, 0.8);
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --blur-bar: blur(14px) saturate(1.35);
-  --blur-chip: blur(8px) saturate(1.5);
-  --card-bg: linear-gradient(160deg, rgba(253, 250, 243, 0.96) 0%, rgba(246, 240, 228, 0.9) 100%);
-  --card-edge: 1px solid rgba(255, 255, 255, 0.55);
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 22px rgba(0, 0, 0, 0.28);
+  --glass-dark: #fff;
+  --glass-cream: #fff;
+  --glass-edge: #e2e8f0;
+  --blur-bar: none;
+  --blur-chip: none;
+  --card-bg: #fff;
+  --card-edge: 1px solid #e2e8f0;
+  --card-shadow: 0 2px 6px #17223805;
   /* type */
-  --f-display: "Fraunces", "Tiro Bangla", Georgia, serif;
+  --f-display: "DM Sans", "Hind Siliguri", system-ui, sans-serif;
   --f-ui: "DM Sans", "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -67,14 +66,12 @@
   position: relative;
   min-height: 100vh; min-height: 100dvh;
   color: var(--on-wood);
-  background: var(--wood-base) url("./assets/wood.jpg") top center / 100% auto repeat;
-  background-size: min(100%, 560px) auto;
+  background: var(--wood-base);
   font-family: var(--f-ui); font-size: 15px; line-height: 1.4;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
 }
 /* vignette: one fixed, non-interactive layer (composited once) */
-.gx2::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(120% 85% at 50% 35%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.5) 100%); }
+.gx2::before { display: none; }
 .gx2[lang="bn"] { line-height: 1.55; }
 :where(.gx2) *, :where(.gx2) *::before, :where(.gx2) *::after { box-sizing: border-box; }
 :where(.gx2) :where(h1, h2, h3, p) { margin: 0; font-weight: inherit; font-size: inherit; line-height: inherit; letter-spacing: normal; }
@@ -83,7 +80,7 @@
 :where(.gx2) input, :where(.gx2) textarea, :where(.gx2) select { font-family: var(--f-ui); }
 .gx2 :focus-visible { outline: 2px solid var(--ember-light); outline-offset: 2px; border-radius: 6px; }
 .gx-box :focus-visible, .gx-sheet :focus-visible, .gx-card :focus-visible, .gx-nav :focus-visible { outline-color: var(--ember); }
-.gx2 ::selection { background: rgba(232, 145, 107, 0.35); }
+.gx2 ::selection { background: var(--brand-100); }
 
 .gx2-app { position: relative; z-index: 1; max-width: var(--col); margin: 0 auto; padding: 0 var(--pad) calc(var(--nav-h) + var(--safe-b) + 32px); }
 .gx2-app.has-bar { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 104px); }
@@ -92,7 +89,7 @@
 /* ---------------- Glass header (real blur) ---------------- */
 .gx-hdr { position: sticky; top: 0; z-index: 30; padding-top: var(--safe-t);
   background: var(--glass-dark); -webkit-backdrop-filter: var(--blur-bar); backdrop-filter: var(--blur-bar);
-  border-bottom: 1px solid var(--glass-edge); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+  border-bottom: 1px solid var(--glass-edge); box-shadow: none; }
 .gx-hdr-in { max-width: var(--col); margin: 0 auto; height: var(--hdr-h); padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .gx-brand { min-width: 0; display: flex; flex-direction: column; }
 .gx-brand-name { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--on-wood); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -212,19 +209,19 @@
 .gx-badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 5px; pointer-events: none; }
 .gx-badge { padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3;
   color: #fff8ec; background: rgba(24, 18, 14, 0.62); -webkit-backdrop-filter: var(--blur-chip); backdrop-filter: var(--blur-chip); border: 1px solid rgba(255, 255, 255, 0.22); }
-.gx-badge.is-deal { background: rgba(167, 72, 45, 0.86); }
+.gx-badge.is-deal { background: var(--ember); }
 .gx-badge.is-out { background: rgba(24, 18, 14, 0.78); }
 .gx-badge.is-in { background: rgba(66, 94, 69, 0.86); text-transform: none; letter-spacing: 0; }
 .gx-card-ctl { position: absolute; right: 8px; bottom: 8px; z-index: 2; }
 .gx-card-ctl.inline { position: relative; right: auto; bottom: auto; margin-inline-start: auto; }
 .gx-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 42px; height: 42px; border-radius: 12px; color: #fff;
-  background: rgba(167, 72, 45, 0.8); -webkit-backdrop-filter: var(--blur-chip); backdrop-filter: var(--blur-chip);
+  background: var(--ember); -webkit-backdrop-filter: var(--blur-chip); backdrop-filter: var(--blur-chip);
   border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); transition: transform 160ms var(--ease-out), background-color 200ms ease; }
 .gx-add:active { transform: scale(0.92); }
-@media (hover: hover) and (pointer: fine) { .gx-add:hover { background: rgba(150, 63, 39, 0.9); } }
+@media (hover: hover) and (pointer: fine) { .gx-add:hover { background: var(--ember-press); } }
 .gx-add.is-wide { width: auto; padding: 0 14px 0 12px; font-size: 14px; font-weight: 700; background: var(--ember); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: none; }
 .gx-stepper.gx-glass-step { height: 42px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px; color: #fff;
-  background: rgba(167, 72, 45, 0.8); -webkit-backdrop-filter: var(--blur-chip); backdrop-filter: var(--blur-chip); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+  background: var(--ember); -webkit-backdrop-filter: var(--blur-chip); backdrop-filter: var(--blur-chip); box-shadow: 0 2px 6px #17223814; }
 .gx-card-ctl.inline .gx-stepper.gx-glass-step { background: var(--ember); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: transparent; }
 .gx-stepper.gx-glass-step button { width: 38px; }
 .gx-stepper.gx-glass-step button:disabled { color: rgba(255, 255, 255, 0.5); }
@@ -237,7 +234,7 @@
 .gx-set .gx-card-desc { font-size: 13px; -webkit-line-clamp: 3; }
 .gx-set .gx-price { font-size: 17px; }
 
-.gx-nophoto { display: grid !important; place-items: center; background: linear-gradient(150deg, #e9dcc4, #d8c6a6) !important; }
+.gx-nophoto { display: grid !important; place-items: center; background: #e9eef8 !important; }
 .gx-nophoto span { font-family: var(--f-display); font-size: 34px; color: rgba(41, 43, 36, 0.55); }
 
 /* note card */
@@ -601,7 +598,7 @@ textarea.gx-input, .gx-opt-note textarea { resize: vertical; min-height: 72px; }
 @keyframes gx-skel { 50% { opacity: 0.5; } }
 
 /* ---------------- Lite glass: same surfaces, solid, zero backdrop-filter ---------------- */
-.gx2[data-glass="lite"] .gx-hdr, .gx2[data-glass="lite"] .gx-catbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(36, 27, 21, 0.97); }
+.gx2[data-glass="lite"] .gx-hdr, .gx2[data-glass="lite"] .gx-catbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
 .gx2[data-glass="lite"] .gx-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--cream); }
 .gx2[data-glass="lite"] .gx-badge, .gx2[data-glass="lite"] .gx-add, .gx2[data-glass="lite"] .gx-stepper.gx-glass-step { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .gx2[data-glass="lite"] .gx-badge { background: rgba(24, 18, 14, 0.82); }
@@ -626,10 +623,35 @@ textarea.gx-input, .gx-opt-note textarea { resize: vertical; min-height: 72px; }
 /* touch drags start on the handle / hero only; the content keeps native scrolling */
 .gx-sheet [data-grab] { touch-action: none; }
 
+/* Unified solid surfaces, including low-memory devices. */
+.gx-intro { padding-top: 26px; }
+.gx-intro-title { font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
+.gx-sec-h { font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
+.gx-brand-name { font-weight: 700; letter-spacing: -.04em; }
+.gx-iconbtn, .gx-back, .gx-langbtn { background: #fff; border-color: var(--line); border-radius: 10px; }
+.gx-tablechip { border: 1px solid #dce4ff; background: var(--sage); color: var(--ember); box-shadow: none; border-radius: 10px; }
+.gx-langbtn { min-height: 36px; }
+.gx-search { box-shadow: none; border: 1px solid var(--line); }
+.gx-chip { border: 1px solid var(--line); box-shadow: none; border-radius: 10px; }
+.gx-chip[aria-pressed="true"] { border-color: var(--ember); }
+.gx-promo, .gx-feature { box-shadow: 0 3px 10px #1722380a; }
+.gx-promo-text { color: #e2eaff; }
+.gx-img { background: var(--stone); }
+.gx-add { box-shadow: 0 2px 6px #17223818; }
+.gx-svc-ic, .gx-curtable-no { background: var(--sage); color: var(--ember); }
+.gx-btn.onwood, .gx-empty:not(.gx-box) .gx-btn.quiet { border-color: var(--line-2); background: var(--cream); }
+.gx-cartbar, .gx-fab { box-shadow: 0 6px 20px #17223824; }
+.gx-nav { box-shadow: 0 -2px 12px #17223808; border-top: 1px solid var(--line); }
+.gx-nav button { color: var(--muted); }
+.gx-skel { background: #e2e8f0; }
+.gx-toast { background: #fff; color: #172238; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 8px 24px #17223824; }
+.gx-toast svg { color: #18764b; }
+.gx-toast.err { background: #b42336; color: #fff; border-color: #b42336; }
+
 /* ---------------- Floating "Call waiter" button ---------------- */
 .gx-fab { position: fixed; z-index: 38; right: max(16px, calc((100vw - var(--col)) / 2 + 16px));
   bottom: calc(var(--nav-h) + var(--safe-b) + 14px); display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 18px 0 14px;
-  border-radius: 25px; background: var(--forest); color: #fff; font-size: 14.5px; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  border-radius: 25px; background: var(--forest); color: #fff; font-size: 14.5px; font-weight: 700; box-shadow: 0 6px 20px #17223824;
   border: 1px solid rgba(255, 255, 255, 0.18); transition: transform 260ms var(--ease-out), bottom 260ms var(--ease-out); }
 .gx-fab.is-lifted { bottom: calc(var(--nav-h) + var(--safe-b) + 80px); } /* sits above the cart bar */
 .gx-fab:active { transform: scale(0.96); transition-duration: 120ms; }

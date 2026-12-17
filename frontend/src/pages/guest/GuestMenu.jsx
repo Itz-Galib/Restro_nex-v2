@@ -110,7 +110,7 @@ function Guest() {
     if (custToken && !sess.customer) call("/me/link", { method: "POST", body: {} }).then(loadSession).catch(() => localStorage.removeItem(custKey));
   }, [guest, info, sess?.customer, custToken]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ---- look: wood backdrop behind the browser chrome; real glass only where the device can afford it ---- */
+  /* ---- browser chrome follows the solid guest surface ---- */
   const glass = useMemo(() => glassMode(loc.search), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]') || Object.assign(document.head.appendChild(document.createElement("meta")), { name: "theme-color" });

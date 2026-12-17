@@ -1,10 +1,9 @@
-/* Guest look: "Oak & Ember" (docs/reference-images-for-frontend-redesign/oak-and-ember).
-   Dark wood backdrop, cream cards, terracotta (ember) actions, forest-green feature cards.
+/* Guest look: unified RestoNex blue, slate and white surfaces.
    The colour tokens live in guest.css; this module only decides the browser chrome colour and
    whether real glass (backdrop-filter) is affordable on this device.
    Frontend-only by design: the API has no branding fields yet (see docs 04 §4.2). */
 
-export const THEME_COLOR = "#2b211b";
+export const THEME_COLOR = "#ffffff";
 
 /**
  * Real blur is GPU work on every scrolled frame. Low-memory / few-core phones (Android Go class)

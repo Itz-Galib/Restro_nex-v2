@@ -7,7 +7,8 @@ import { LangProvider } from "./lib/i18n";
 import { ApprovalProvider, DialogProvider, ToastProvider } from "./components/ui";
 import "./styles.css";
 import "./admin.css";
-import "./theme-wood.css";
+import "./kitchen.css";
+import "./workspace.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

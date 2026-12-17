@@ -1,26 +1,27 @@
 /* ==========================================================================
    RestoNex design system
-   Neutral warm canvas · white surfaces · hairline borders · one accent (forest green)
+   Slate canvas · white surfaces · blue accent · semantic status colours
    Colour is reserved for meaning (status), never decoration. 8px spacing scale.
    ========================================================================== */
 :root {
   /* neutrals (warm) */
-  --ink-900: #1c1b19; --ink-800: #2a2926; --ink-700: #3f3d39; --ink-600: #57544f; --ink-500: #6f6b65;
-  --ink-400: #96918a; --ink-300: #bdb8b0; --line-strong: #d9d5ce; --line: #e8e5df; --line-soft: #f0eeea;
-  --canvas: #f5f6f2; --surface: #ffffff; --surface-2: #fafbf8;
+  --ink-900: #172238; --ink-800: #24324b; --ink-700: #34435b; --ink-600: #4b5b73; --ink-500: #627087;
+  --ink-400: #6c7b90; --ink-300: #b3bfd0; --line-strong: #cbd4e1; --line: #e2e8f0; --line-soft: #eef2f7;
+  --canvas: #f5f7fb; --surface: #ffffff; --surface-2: #f8fafd;
   /* accent */
-  --brand: #236b50; --brand-700: #174b38; --brand-50: #edf5ef; --brand-100: #dcebdc;
+  --brand: #3659e3; --brand-700: #2945b8; --brand-50: #eef2ff; --brand-100: #dce4ff;
+  --muted: var(--ink-500); --chart-primary: #3659e3; --chart-secondary: #0e817c;
   /* status */
-  --ok: #2f7a4f; --ok-bg: #edf6f0; --ok-line: #cfe6d7;
-  --warn: #9a6212; --warn-bg: #fdf5e7; --warn-line: #f0dcb5;
-  --err: #b42318; --err-bg: #fdf0ee; --err-line: #f4cfca;
-  --info: #2e5aac; --info-bg: #eef3fb; --info-line: #d3dff3;
+  --ok: #18764b; --ok-bg: #edf9f2; --ok-line: #c9e8d7;
+  --warn: #945b0c; --warn-bg: #fff8e9; --warn-line: #f0dfb5;
+  --err: #b42336; --err-bg: #fff1f3; --err-line: #f4cdd4;
+  --info: #3659bd; --info-bg: #eef3ff; --info-line: #d4dfff;
   /* type & shape */
   --font: Inter, "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --r-sm: 10px; --r: 16px; --r-lg: 22px;
+  --r-sm: 8px; --r: 14px; --r-lg: 18px;
   --shadow-pop: 0 8px 24px rgba(28, 27, 25, .12), 0 1px 3px rgba(28, 27, 25, .08);
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
-  --sidebar: 248px; --topbar: 76px;
+  --sidebar: 256px; --topbar: 72px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }

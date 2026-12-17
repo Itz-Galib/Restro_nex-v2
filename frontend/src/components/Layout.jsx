@@ -164,7 +164,7 @@ export default function Layout() {
     const keydown = (e) => {
       if (e.key === "Escape") { setMnav(false); menuButton.current?.focus(); }
       if (e.key === "Tab") {
-        const nodes = sidebar.current?.querySelectorAll("a, button");
+        const nodes = [...(sidebar.current?.querySelectorAll("a, button, input") || [])].filter((el) => el.getClientRects().length && !el.disabled);
         const first = nodes?.[0], last = nodes?.[nodes.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -189,17 +189,18 @@ export default function Layout() {
   const groups = [];
   items.forEach((n) => { if (n.g) groups.push({ g: n.g, items: [] }); else groups[groups.length - 1]?.items.push(n); });
   const fixedGroup = groups[0]?.g; // the first section is always open
-  const isOpen = (grp) => grp.g === fixedGroup || collapsed || grp.items.some((n) => n.to === location.pathname) || openGroups[grp.g] !== false;
+  const isOpen = (grp) => grp.g === fixedGroup || (collapsed && !mobile) || grp.items.some((n) => n.to === location.pathname) || openGroups[grp.g] !== false;
 
   const link = (n) => (
-    <NavLink key={n.to} to={n.to} title={collapsed ? t(n.k) : undefined} className={({ isActive }) => (isActive ? "on" : "")}>
+    <NavLink key={n.to} to={n.to} aria-label={t(n.k)} title={collapsed && !mobile ? t(n.k) : undefined} className={({ isActive }) => (isActive ? "on" : "")}>
       <Icon k={n.i} /><span>{t(n.k)}</span>
     </NavLink>
   );
 
   return (
     <ShellCtx.Provider value={{ focus, setFocus, focusPref }}>
-    <div className={`app wood ${collapsed ? "collapsed" : ""} ${mnav ? "mnav" : ""} ${focus ? "focus" : ""} ${mobile && !focus ? "has-bar" : ""}`}>
+    <div className={`app ${collapsed && !mobile ? "collapsed" : ""} ${mnav ? "mnav" : ""} ${focus ? "focus" : ""} ${mobile && !focus ? "has-bar" : ""}`}>
+      <a className="skip-link" href="#workspace-content">{t("skip_content")}</a>
       {mnav && <button className="nav-backdrop" aria-label={t("close_nav")} onClick={() => { setMnav(false); menuButton.current?.focus(); }} />}
       <aside ref={sidebar} id="primary-navigation" className="side" aria-label="Restaurant workspace" onClick={(e) => e.target.closest("a") && setMnav(false)}>
         <div className="brand"><div className="logo">R</div><div><b>RestoNex</b><small>{me.branch.name}</small></div></div>
@@ -207,7 +208,7 @@ export default function Layout() {
         <nav className="nav" aria-label={t("main_nav")}>
           {flat ? links.map(link) : groups.map((grp) => {
             const open = isOpen(grp);
-            const collapsible = grp.g !== fixedGroup && !collapsed;
+            const collapsible = grp.g !== fixedGroup && (!collapsed || mobile);
             return (
               <div key={grp.g} className={`nav-grp ${open ? "open" : ""}`}>
                 {collapsible
@@ -235,7 +236,7 @@ export default function Layout() {
           <button className="btn ghost sm" title={t("sign_out")} aria-label={t("sign_out")} onClick={signOut}><Icon k="out" s={16} /></button>
         </div>
       </aside>
-      <div className="main">
+      <div className="main" inert={mnav ? "" : undefined}>
         <header className="top">
           {mobile && (
             <button ref={menuButton} className="burger" aria-label={t("toggle_nav")} aria-controls="primary-navigation" aria-expanded={mnav} onClick={() => setMnav(!mnav)}>
@@ -252,13 +253,13 @@ export default function Layout() {
           {alertUser && <SoundMenu />}
           <span className={`pill connection ${online ? "ok" : "off"}`} role="status"><span className="dot" />{online ? t("online") : t("offline")}</span>
           <button className="lang-btn" onClick={() => setLang(lang === "en" ? "bn" : "en")} lang={lang === "en" ? "bn" : "en"}>{t("switch_lang")}</button>
-          <span className="small muted num" id="clock">
+          <span className="small muted num" id="clock" title="Asia/Dhaka (UTC+6)">
             {new Date(now).toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" })}
           </span>
         </header>
         {!online && <div className="banner off" role="alert">{t("offline_banner")}</div>}
         {alertUser && !frontline && <SoundBanner />}
-        <main className="content"><div className="page"><Suspense fallback={<PageSkeleton />}><Outlet /></Suspense></div></main>
+        <main className="content" id="workspace-content" tabIndex={-1}><div className="page"><Suspense fallback={<PageSkeleton />}><Outlet /></Suspense></div></main>
         {frontline && <SoundGate />}
         {mobile && !focus && (
           <nav className="bottom-bar" aria-label={t("main_nav")}>

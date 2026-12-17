@@ -87,9 +87,10 @@ export function SoundMenu() {
   return (
     <div className="sound-menu" ref={box}>
       <button type="button" className={`pill sound-btn is-${state}`} aria-expanded={open} aria-haspopup="dialog"
+        aria-label={`${t("snd_alerts")}: ${state === "off" ? t("snd_muted") : state === "locked" ? t("sound_enable") : `${s.volume}%`}`}
         onClick={() => { unlockNow(); setOpen((v) => !v); }}
         title={state === "locked" ? t("sound_enable_hint") : t("snd_alerts")}>
-        <Icon k="bell" s={14} />
+        <Icon k="volume" s={16} />
         {state === "off" ? t("snd_muted") : state === "locked" ? t("sound_enable") : `${s.volume}%`}
       </button>
       {open && (
