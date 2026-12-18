@@ -288,15 +288,16 @@ def seed() -> None:
     print_credentials(db, tenant.id)
 
 
-def history(db, tenant, branch, items, customers, staff, tables) -> None:
+def history(db, tenant, branch, items, customers, staff, tables, days: int = 30, start_back: int | None = None) -> None:
     costs = recipe_costs(db, tenant.id)
     weights = [9, 5, 3, 2, 3, 7, 3, 6, 6, 8, 3, 6, 3, 4, 3, 3]
     methods = ["CASH"] * 5 + ["BKASH"] * 2 + ["BANGLA_QR"] * 2 + ["CARD", "NAGAD"]
-    prev_hash, seq = "0" * 16, 0
+    prev_hash = branch.last_invoice_hash or "0" * 16
+    seq = branch.invoice_seq or 0
     today = business_day()
     cashier = staff["cashier"][0]
     accounts = {c.id: loyalty.get_account(db, tenant.id, c.id) for c in customers}
-    for back in range(30, 0, -1):
+    for back in range(start_back if start_back is not None else days, 0, -1):
         p_orders, p_items, p_invoices, p_rest = [], [], [], []  # insert in FK dependency order
         d = today - timedelta(days=back)
         weekend = d.weekday() in (4, 5)  # Friday, Saturday
@@ -310,7 +311,7 @@ def history(db, tenant, branch, items, customers, staff, tables) -> None:
             cust = R.choice(customers) if R.random() < 0.34 else None
             order = Order(id=uuid.uuid4(), tenant_id=tenant.id, branch_id=branch.id, public_no=f"{branch.code}-{d.strftime('%m%d')}-{k:04d}",
                           order_day=d, channel=channel, status="CLOSED", idempotency_key=f"seed-{uuid.uuid4()}",
-                          menu_version=31, is_paid=True, created_at=ts, customer_id=cust.id if cust else None,
+                          menu_version=branch.menu_version, is_paid=True, created_at=ts, customer_id=cust.id if cust else None,
                           external_ref=f"FP-{R.randint(80000, 99999)}" if channel == "DELIVERY" else None)
             p_orders.append(order)
             lines, sub = [], 0
@@ -367,6 +368,8 @@ def history(db, tenant, branch, items, customers, staff, tables) -> None:
         for phase in (p_orders, p_items, p_invoices, p_rest):
             db.add_all(phase)
             db.flush()
+        # persist the chain state so an interrupted run can resume from the next day
+        branch.invoice_seq, branch.last_invoice_hash = seq, prev_hash
         db.commit()
         sys.stdout.write(".")
         sys.stdout.flush()
